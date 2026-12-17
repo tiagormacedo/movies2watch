@@ -11,14 +11,14 @@ from the environment / a .env file. Writes an updated YAML file; exit codes:
 
 import argparse
 import os
+import requests
 import sys
 import tempfile
-from typing import Any
-
-import requests
 import yaml
+
 from dotenv import load_dotenv
 from requests.adapters import HTTPAdapter
+from typing import Any
 from urllib3.util.retry import Retry
 
 
