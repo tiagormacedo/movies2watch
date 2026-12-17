@@ -1,0 +1,293 @@
+/* DESIGN TOKENS */
+
+:root {
+    --accent: #174e49;
+    --background: #f6f4e8;
+    --border: #dedfd7;
+    --border-soft: #eeeee9;
+    --imdb-black: #151515;
+    --imdb-border: #e0ad00;
+    --imdb-yellow: #f5c518;
+    --mc-dark: #2f6318;
+    --mc-green: #66cc33;
+    --primary: #242824;
+    --rt-dark: #b92312;
+    --rt-tint: #fff0ec;
+    --rt-tint-border: #f2c9be;
+    --secondary: #6b7065;
+    --section-hover-border: #a7b8ad;
+    --surface: #ffffff;
+    --surface-hover: #fafaf8;
+}
+
+
+/* GLOBAL RESET */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--primary);
+    font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    margin: 0;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* MAIN CONTAINER */
+
+main {
+    margin: 0 auto;
+    padding: 75px 0 100px;
+    width: min(1000px, 90%);
+}
+
+
+/* MAIN HEADING */
+
+h1 {
+    border-bottom: 1px solid var(--border);
+    color: var(--accent);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    font-weight: 400;
+    letter-spacing: -1px;
+    line-height: 1.15;
+    margin: 0 0 12px;
+    padding-bottom: 35px;
+    text-align: center;
+}
+
+
+/* MAIN MOVIE LIST */
+
+#movie-list {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+    list-style: none;
+    margin: 45px 0 0;
+    padding: 0;
+}
+
+
+/* MOVIE SECTIONS */
+
+.movie-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 27px 30px 30px;
+    transition: border-color 0.25s ease;
+}
+
+
+/* SECTION HEADINGS */
+
+.movie-section-title {
+    border-bottom: 1px solid var(--border);
+    color: var(--accent);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.75rem;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    margin: 0 0 23px;
+    padding-bottom: 15px;
+}
+
+.movie-section-title::before {
+    background: var(--accent);
+    content: "";
+    display: inline-block;
+    height: 24px;
+    margin-right: 13px;
+    vertical-align: -4px;
+    width: 4px;
+}
+
+
+/* MOVIE ENTRIES */
+
+.movie-section-list {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.movie-section-list > li {
+    align-items: center;
+    border-bottom: 1px solid var(--border-soft);
+    color: var(--secondary);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 0.91rem;
+    gap: 10px;
+    padding: 15px 15px;
+    transition:
+        background 0.2s ease,
+        padding 0.2s ease;
+}
+
+.movie-section-list > li:last-child {
+    border-bottom: none;
+}
+
+@media (hover: hover) {
+    .movie-section:hover {
+        border-color: var(--section-hover-border);
+    }
+
+    .movie-section-list > li:hover {
+        background: var(--surface-hover);
+        padding-left: 20px;
+    }
+}
+
+
+/* BADGEs */
+
+.badge {
+    align-items: center;
+    border-radius: 4px;
+    display: inline-flex;
+    font-size: 0.72rem;
+    font-weight: 700;
+    gap: 5px;
+    padding: 4px 9px;
+    white-space: nowrap;
+}
+
+.badge-imdb {
+    background: var(--imdb-yellow);
+    border: 1px solid var(--imdb-border);
+    color: var(--imdb-black);
+    font-family: Arial, sans-serif;
+    letter-spacing: -0.2px;
+}
+
+.badge-imdb::before {
+    content: "★";
+    font-size: 0.8rem;
+    line-height: 1;
+}
+
+.badge-rt {
+    background: var(--rt-tint);
+    border: 1px solid var(--rt-tint-border);
+    color: var(--rt-dark);
+}
+
+.badge-rt::before {
+    content: "🍅";
+    font-size: 0.8rem;
+    line-height: 1;
+}
+
+.badge-mc {
+    background: var(--mc-green);
+    border: 1px solid var(--mc-green);
+    color: var(--imdb-black);
+}
+
+
+/* LOADING AND ERROR MESSAGES */
+
+.movie-list-loading,
+.movie-list-message {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--secondary);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.1rem;
+    padding: 28px;
+    text-align: center;
+}
+
+
+/* ACCESSIBILITY */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* RESPONSIVENESS */
+
+@media (max-width: 768px) {
+    main {
+        width: 92%;
+        padding: 55px 0 75px;
+    }
+
+    h1 {
+        font-size: 3rem;
+    }
+
+    .movie-section {
+        padding: 23px;
+    }
+
+    .movie-section-title {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    main {
+        padding: 40px 0 60px;
+        width: 94%;
+    }
+
+    h1 {
+        font-size: 2.45rem;
+    }
+
+    #movie-list {
+        gap: 22px;
+        margin-top: 30px;
+    }
+
+    .movie-section {
+        padding: 17px;
+    }
+
+    .movie-section-title {
+        font-size: 1.35rem;
+    }
+
+    .movie-section-list > li {
+        font-size: 0.85rem;
+        padding: 12px 9px;
+    }
+
+    .badge {
+        font-size: 0.66rem;
+        padding: 4px 7px;
+    }
+}
