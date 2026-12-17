@@ -1,0 +1,70 @@
+name: Update Movies Ratings
+
+on:
+  schedule:
+    - cron: '13 5 * * 4'        # run every Thursday at 05:13 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: ratings-update
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download the repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: python3 -m pip install -r requirements.txt
+
+      - name: Update ratings
+        env:
+          EMAIL_ADDRESS: ${{ secrets.EMAIL_ADDRESS }}
+          OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
+        run: |
+          python3 src/update_ratings.py movies2watch.yml movies2watch.yml
+          test -s "movies2watch.yml"
+
+      - name: Commit and push YAML updates
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add movies2watch.yml
+          if git diff --cached --quiet; then
+            echo "::notice::No YAML changes to commit"
+            exit 0
+          fi
+          git commit -m "Update movies ratings"
+
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if git rebase origin/main && git push origin HEAD:main; then
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            if [ "$attempt" -lt 3 ]; then sleep/"retrying" on last try
+              echo "::warning::Push attempt ${attempt} failed - retrying"
+              sleep $(( attempt * 10 ))
+            fi
+          done
+          echo "::error::Could not push to main after 3 attempts"
+          exit 1
