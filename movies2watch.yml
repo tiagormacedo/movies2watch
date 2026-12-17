@@ -682,6 +682,15 @@
   imdb_rating: '7.9'
   rt_rating: 97%
   mc_rating: 98/100
+- original_title: Once upon a time in Harlem
+  english_title: Once upon a time in Harlem
+  directors: W. Greaves
+  countries: US
+  year: 2026
+  ref_section: '2026'
+  imdb_rating: null
+  rt_rating: 100%
+  mc_rating: 94/100
 - original_title: DAU
   english_title: DAU
   directors: Ilya Khrzhanovsky
@@ -754,15 +763,6 @@
   imdb_rating: '3.7'
   rt_rating: null
   mc_rating: null
-- original_title: Once upon a time in Harlem
-  english_title: Once upon a time in Harlem
-  directors: W. Greaves
-  countries: US
-  year: 2026
-  ref_section: null
-  imdb_rating: null
-  rt_rating: 100%
-  mc_rating: 94/100
 - original_title: Kurtulus
   english_title: Salvation
   directors: Emin Alper
