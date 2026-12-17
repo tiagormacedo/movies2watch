@@ -60,8 +60,8 @@ Movie data lives in a single YAML file. A Python pipeline enriches each entry wi
    OMDB_API_KEY=your_omdb_key
    ```
 
-   > [!TIP]
-   > `src/.env` is a template that is git-ignored. Never commit your real information 😉
+> [!TIP]
+> `src/.env` is a template that is git-ignored. Never commit your real information 😉
 
 3. Create a virtual environment and activate it (optional, but recommended):
 
@@ -83,8 +83,8 @@ Movie data lives in a single YAML file. A Python pipeline enriches each entry wi
 
    The script reads `movies2watch.yml`, queries OMDb for each entry, and rewrites the file in place with updated ratings. (With no arguments, the Python script writes a `movies2watch-updated.yml` file instead.)
 
-   > [!IMPORTANT]
-   > The workflow `.github/workflows/update-ratings.yml` does not use the `.env` file. It reads the necessary keys from the repository secrets.
+> [!IMPORTANT]
+> The workflow `.github/workflows/update-ratings.yml` does not use the `.env` file. It reads the necessary keys from the repository secrets.
 
 5. Serve the site and open it in a browser:
 
@@ -98,8 +98,8 @@ Movie data lives in a single YAML file. A Python pipeline enriches each entry wi
 
    Alternatively, you could open the `index.html` directly, but the movie list would not load, because browsers block `fetch()` and ES-module imports on `file://` pages.
 
-   > [!TIP]
-   > To view the site with the ratings already committed, skip steps 2--4; that is, clone this repository, change into its directory, serve the website locally, and open it on a browser. The scheduled GitHub workflow re-runs the pipeline (steps 3 and 4) weekly and commits refreshed data to this repo.
+> [!TIP]
+> To view the site with the ratings already committed, skip steps 2--4; that is, clone this repository, change into its directory, serve the website locally, and open it on a browser. The scheduled GitHub workflow re-runs the pipeline (steps 3 and 4) weekly and commits refreshed data to this repo.
 
 
 ## 📂 Project Structure
