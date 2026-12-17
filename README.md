@@ -9,7 +9,7 @@
 
 A curated watchlist of films.
 
-<!-- <img src="screenshot.png" alt="Screenshot of the movies2watch site" width="480"> -->
+<img src="screenshot.png" alt="Screenshot of the website" width="480">
 
 </div>
 
