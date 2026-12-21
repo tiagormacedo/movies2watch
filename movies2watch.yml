@@ -691,6 +691,24 @@
   imdb_rating: null
   rt_rating: 100%
   mc_rating: 94/100
+- original_title: Fjord
+  english_title: Fjord
+  directors: C. Mungiu
+  countries: Norway/Romania
+  year: 2026
+  ref_section: '2026'
+  imdb_rating: '7.6'
+  rt_rating: 91%
+  mc_rating: 78/100
+- original_title: Digger
+  english_title: Digger
+  directors: A. Inarritu
+  countries: US
+  year: 2026
+  ref_section: '2026'
+  imdb_rating: '7.4'
+  rt_rating: 70%
+  mc_rating: 64/100
 - original_title: DAU
   english_title: DAU
   directors: Ilya Khrzhanovsky
@@ -700,15 +718,6 @@
   imdb_rating: '4.8'
   rt_rating: null
   mc_rating: null
-- original_title: Digger
-  english_title: Digger
-  directors: A. Inarritu
-  countries: US
-  year: 2026
-  ref_section: null
-  imdb_rating: '7.4'
-  rt_rating: 70%
-  mc_rating: 64/100
 - original_title: Elsinore
   english_title: Elsinore
   directors: S. Stone
@@ -727,15 +736,6 @@
   imdb_rating: '6.4'
   rt_rating: 50%
   mc_rating: null
-- original_title: Fjord
-  english_title: Fjord
-  directors: C. Mungiu
-  countries: Romania
-  year: 2026
-  ref_section: null
-  imdb_rating: '7.6'
-  rt_rating: 91%
-  mc_rating: 78/100
 - original_title: Josephine
   english_title: Josephine
   directors: B. de Araujo
